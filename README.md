@@ -2,4 +2,4 @@
 
 UML Diagram progress: 
 
-![Tacoholic Class Diagram](src/main/resources/Diagrams/Excalidraw%20Notations.svg)
+![Tacoholic Class Diagram](src/main/java/com/pluralsight/Documentation/Diagrams/Excalidraw Notations2.svg) 
