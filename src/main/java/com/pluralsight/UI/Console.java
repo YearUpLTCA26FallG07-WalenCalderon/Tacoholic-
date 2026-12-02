@@ -1,4 +1,4 @@
-package com.Pluralsight.UI;
+package com.pluralsight.UI;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
