@@ -6,16 +6,18 @@ import com.pluralsight.Models.Products.Toppings.Topping;
 
 import java.util.List;
 
-public class Taco {
+public class Taco extends Product {
     private TacoSize size;
     private Shell shell;
     private List<Topping> toppings;
     private List<Sauce> sauces;
     private List<Side> sides;
     private boolean covered;
+    private double price;
 
 
     public Taco(TacoSize size, Shell shell, List<Topping> toppings, List<Sauce> sauces, List<Side> sides, boolean covered) {
+        super();
         this.size = size;
         this.shell = shell;
         this.toppings = toppings;
@@ -23,6 +25,21 @@ public class Taco {
         this.sides = sides;
         this.covered = covered;
     }
+
+
+
+
+    @Override
+    public double getPrice() {
+        double total = size.getBasePrice();
+
+        for (Topping topping : toppings) {
+            total += topping.getPrice(size);
+        }
+
+        return total;
+    }
+
 
 
     //getters and setters
@@ -33,7 +50,6 @@ public class Taco {
     public void setSize(TacoSize size) {
         this.size = size;
     }
-
     public Shell getShell() {
         return shell;
     }
@@ -73,4 +89,26 @@ public class Taco {
     public void setCovered(boolean covered) {
         this.covered = covered;
     }
+
+
+
+
+    public String getDetails() {
+        String details = toString();
+
+        return details;
+    }
+
+
+    //to String
+    @Override
+    public String toString() {
+        return "Size: " + size
+                + "\nShell: " + shell
+                + "\nToppings: " + toppings
+                + "\nSauces: " + sauces
+                + "\nSides: " + sides
+                + "\nCovered with salsa and queso: " + (covered ? "Yes" : "No");
+    }
+
 }
