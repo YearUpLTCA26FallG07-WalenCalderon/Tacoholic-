@@ -37,6 +37,17 @@ public class Console {
 
         }
     }
+
+    // Prompts until the customer enters 0 or a valid menu number.
+    public static int promptForMenuNumber(String prompt, int optionCount) {
+        int choice = promptForInt(prompt);
+        while (choice < 0 || choice > optionCount) {
+            System.out.println("Choose a number shown in the menu.");
+            choice = promptForInt(prompt);
+        }
+        return choice;
+    }
+
     public static String promptForString(String prompt) {
         while (true) {
             System.out.print(prompt);

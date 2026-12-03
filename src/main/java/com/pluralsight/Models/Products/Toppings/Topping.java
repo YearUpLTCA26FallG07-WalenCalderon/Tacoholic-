@@ -29,4 +29,11 @@ private int quantity;
 
 
     public abstract double getPrice(TacoSize size);
+
+    // Displays the topping name and marks a double portion as extra.
+    @Override
+    public String toString() {
+        String name = getName().replace('_', ' ');
+        return quantity == 2 ? name + " (extra)" : name;
+    }
 }
