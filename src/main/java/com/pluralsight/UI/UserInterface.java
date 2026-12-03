@@ -1,9 +1,14 @@
 package com.pluralsight.UI;
 
+import com.pluralsight.Models.Order;
+import com.pluralsight.Models.Products.Taco;
+import com.pluralsight.Models.Products.Toppings.Topping;
 import com.pluralsight.UI.Console;
 
-public class UserInterface  {
+import java.util.ArrayList;
+import java.util.List;
 
+public class UserInterface  {
 
     public static void homeScreen() {
 
@@ -30,11 +35,13 @@ public class UserInterface  {
     }
 
 
+
     public static void orderScreen() {
         String logo = Ascii.orderScreenLogo();
         System.out.print(logo);
 
         int choice;
+        Order order = new Order(List.of());
         do {
             System.out.printf("""
                     o 1) Add Taco
@@ -46,10 +53,10 @@ public class UserInterface  {
             choice = Console.promptForInt("Enter your choice: ");
 
             switch (choice) {
-                case 1 -> processAddtaco();
-                case 2 -> processAddDrink();
-                case 3 -> processAddChipsAndSalsa();
-                case 4 -> processCheckout();
+                case 1 -> processAddtaco(order);
+                case 2 -> processAddDrink(order);
+                case 3 -> processAddChipsAndSalsa(order);
+                case 4 -> processCheckout(order);
                 case 0 -> {
                     return;
                 }
@@ -59,7 +66,7 @@ public class UserInterface  {
 
     }
 
-    private static void processAddChipsAndSalsa() {
+    private static void processAddChipsAndSalsa(Order order) {
         String[] sauces = {"Salsa verde", "Salsa roja", "Chipotle", "Habanero", "Extra hot"};
 
         for (int i = 0; i < sauces.length; i++) {
@@ -75,7 +82,7 @@ public class UserInterface  {
         System.out.println("Chips & salsa selection: " + sauces[choice - '1']);
     }
 
-    private static void processAddDrink() {
+    private static void processAddDrink(Order order) {
         String[] sizes = {"Small", "Medium", "Large"};
 
         System.out.println("""
@@ -97,41 +104,48 @@ public class UserInterface  {
         System.out.printf("Drink selection: %s, %s%n", sizes[choice - '1'], flavor.trim());
     }
 
-    private static void processCheckout() {
+    private static void processCheckout(Order order) {
         System.out.println("Checkout is pending until the order is connected.");
     }
 
-    private static void processAddtaco() {
-        System.out.println("""
-        1) Single
-        2) 3-Taco
-        3) Burrito
-        0) Back to order
-        """);
+    private static void processAddtaco(Order order) {
+        String[] sizes = {"Single", "3-Taco", "Burrito"};
+        String[] shells = {"Corn", "Flour", "Hard shell", "Bowl"};
+        int number = 1;
+        for (String size : sizes) {
+            System.out.printf("%d) %s%n", number,size);
+            number++;
+        }
+        System.out.println("0) Back to order");
 
         char sizeChoice = Console.promptForChar("Choose a size: ", "0123");
         if (sizeChoice == '0') {
             return;
         }
 
-        System.out.println("""
-                 1) Corn
-                 2) Flour
-                 3) Hard shell
-                 4) Bowl
-                 0) Back to order
-                """);
+        number = 1;
+        for (String shell : shells) {
+            System.out.printf("%d) %s%n", number,shell);
+            number++;
+        }
+        System.out.println("0) Back to order");
+
         char shellChoice = Console.promptForChar("Choose a Shell: ", "01234");
         if (shellChoice == '0') {
             return;
         }
 
+        List<Topping> toppings = new ArrayList<>();
+
         System.out.println();
-        System.out.println("Press Enter to skip a topping. Include any extras in your answer.");
-        String meat = Console.promptForOptionalString("Meat: ");
-        String cheese = Console.promptForOptionalString("Cheese: ");
-        String otherToppings = Console.promptForOptionalString("Other toppings: ");
-        String selectSauces = Console.promptForOptionalString("Sauces: ");
+        do {
+            System.out.println("Press Enter to skip a topping. Include any extras in your answer.");
+            String meat = Console.promptForOptionalString("Meat: ");
+            String cheese = Console.promptForOptionalString("Cheese: ");
+            String otherToppings = Console.promptForOptionalString("Other toppings: ");
+            String selectSauces = Console.promptForOptionalString("Sauces: ");
+        }while()
+
 
         System.out.println("""
                 1) Cover with salsa and queso
@@ -143,8 +157,7 @@ public class UserInterface  {
             return;
         }
 
-        String[] sizes = {"Single", "3-Taco", "Burrito"};
-        String[] shells = {"Corn", "Flour", "Hard shell", "Bowl"};
+
         System.out.printf("Taco selection: %s, %s%n", sizes[sizeChoice - '1'], shells[shellChoice - '1']);
         if (!meat.isEmpty()) {
             System.out.println("Meat: " + meat);
@@ -161,6 +174,11 @@ public class UserInterface  {
         if (coveredChoice == '1') {
             System.out.println("Covered with salsa and queso.");
         }
+
+        Taco taco = new Taco(shellChoice, otherToppings,);
+
+        order.addItem();
+
     }
 
 }

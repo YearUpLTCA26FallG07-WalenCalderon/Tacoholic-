@@ -2,7 +2,7 @@ package com.pluralsight.Enums.Taco.Topping;
 
 public enum MeatType {
     CARNE_ASADA,
-    PASTOR,
+    AL_PASTOR,
     CARNITAS,
     POLLO,
     CHORIZO,

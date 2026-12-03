@@ -48,7 +48,11 @@ private List<Product> Items;
 
     public Receipt getReceipt(){
         Receipt receipt = new Receipt();
-        //todo
+        return receipt;
+    }
+
+    public void addItem(Product item) {
+        Items.add(item);
     }
 
 
