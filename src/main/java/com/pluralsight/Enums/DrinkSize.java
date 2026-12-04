@@ -1,4 +1,4 @@
-package com.pluralsight.Enums.Drink;
+package com.pluralsight.Enums;
 
 public enum DrinkSize {
     SMALL(2.00),

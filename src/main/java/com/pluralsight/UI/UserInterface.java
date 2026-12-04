@@ -1,6 +1,6 @@
 package com.pluralsight.UI;
 
-import com.pluralsight.Enums.Drink.DrinkSize;
+import com.pluralsight.Enums.DrinkSize;
 import com.pluralsight.Enums.Sauce;
 import com.pluralsight.Enums.SideType;
 import com.pluralsight.Enums.Taco.Shell;
@@ -9,8 +9,7 @@ import com.pluralsight.Enums.Taco.Topping.CheeseType;
 import com.pluralsight.Enums.Taco.Topping.MeatType;
 import com.pluralsight.Enums.Taco.Topping.RegularToppingType;
 import com.pluralsight.Models.Order;
-import com.pluralsight.Models.Products.Side;
-import com.pluralsight.Models.Products.Taco;
+import com.pluralsight.Models.Products.*;
 import com.pluralsight.Models.Products.Toppings.Cheese;
 import com.pluralsight.Models.Products.Toppings.Meat;
 import com.pluralsight.Models.Products.Toppings.RegularTopping;
@@ -52,6 +51,15 @@ public class UserInterface  {
 
         Order order = new Order(List.of());
         do {
+
+            if(!order.getItems().isEmpty()) {
+                System.out.println("Your cart: ");
+                System.out.print(order.getDetails());// printing the cart
+            }
+            if(order.getItems().isEmpty()) {
+                System.out.println("Your cart is empty.");
+            }
+
             System.out.printf("""
                     o 1) Add Taco
                     o 2) Add Drink
@@ -87,6 +95,8 @@ public class UserInterface  {
         }
 
         Sauce sauce = sauces[choice - 1];
+        ChipsAndSalsa chipsAndSalsa = new ChipsAndSalsa(sauce);
+        order.addItem(chipsAndSalsa);
         System.out.println("Chips & salsa selection: " + menuLabel(sauce));
     }
 
@@ -108,12 +118,12 @@ public class UserInterface  {
         }
 
         DrinkSize size = sizes[choice - 1];
+        Drink drink = new Drink(size, flavor.trim());
+        order.addItem(drink);
         System.out.printf("Drink selection: %s, %s%n", menuLabel(size), flavor.trim());
     }
 
-    private static void processCheckout(Order order) {
-        System.out.println("Checkout is pending until the order is connected.");
-    }
+
 
     // Collects the selections for one taco and adds it to the order when the customer finishes.
     private static void processAddtaco(Order order) {
@@ -156,7 +166,7 @@ public class UserInterface  {
         // Add the taco only after the customer has passed the cancellation prompts.
         Taco taco = new Taco(size, shell, toppings, sauces, sides, covered == 'Y');
         order.addItem(taco);
-        System.out.printf("Taco added ($%.2f)%n%s%n", taco.getPrice(), taco.getDetails());
+        System.out.printf("\n Taco added ($%.2f)%n%s%n \n", taco.getPrice(), taco.getDetails());
     }
 
     // Builds the list of toppings selected for the taco.
@@ -300,4 +310,43 @@ public class UserInterface  {
         String label = option.name().replace('_', ' ').toLowerCase(Locale.ROOT);
         return option.name().replace('_', ' ').toLowerCase(Locale.ROOT);
     }
+
+    private static void processCheckout(Order order) {
+
+        if (!order.canCheckOut()) {
+            System.out.println("You must enter atleast one Item");
+            return;
+        }
+        actualOrderScreen(order);
+    }
+    //Shows the actual order on the screen
+    private static void actualOrderScreen(Order order) {
+        System.out.println(Ascii.actualOrderScreenLogo());
+        printOrderSummary(order);
+        System.out.print(order.getDetails());
+        System.out.printf("Total: $%.2f%n", order.getPrice());
+    }
+
+    private static void printOrderSummary(Order order) {
+
+            int tacos = 0 ;
+            int drinks = 0;
+            int chips = 0;
+            int sides = 0;
+
+            for (Product item : order.getItems()) {
+                if (item instanceof Taco taco) {
+                    tacos++;
+                    sides += taco.getSides().size();
+                } else if (item instanceof Drink) {
+                    drinks++;
+                } else if (item instanceof ChipsAndSalsa) {
+                    chips++;
+                }
+            }
+
+
+            System.out.printf("Tacos: %d | Drinks: %d | Chips & Salsa: %d | Sides: %d%n",
+                tacos, drinks, chips, sides);
+            }
 }

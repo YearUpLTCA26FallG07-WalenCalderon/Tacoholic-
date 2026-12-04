@@ -1,13 +1,12 @@
 package com.pluralsight.Models.Products;
 
-import com.pluralsight.Enums.Drink.DrinkFlavor;
-import com.pluralsight.Enums.Drink.DrinkSize;
+import com.pluralsight.Enums.DrinkSize;
 
 public class Drink extends Product {
     private DrinkSize drinkSize;
-    private DrinkFlavor drinkFlavor;
+    private String drinkFlavor;
 
-    public Drink(DrinkSize drinkSize, DrinkFlavor drinkFlavor) {
+    public Drink(DrinkSize drinkSize, String drinkFlavor) {
         this.drinkSize = drinkSize;
         this.drinkFlavor = drinkFlavor;
     }

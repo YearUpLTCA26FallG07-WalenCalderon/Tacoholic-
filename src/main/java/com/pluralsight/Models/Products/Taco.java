@@ -92,11 +92,35 @@ public class Taco extends Product {
 
 
 
-
+    //this should be formatted to the user
+    @Override
     public String getDetails() {
-        String details = toString();
+        StringBuilder details = new StringBuilder();
 
-        return details;
+        String sizeLabel = size == TacoSize.THREE_TACO_PLATE
+                ? "3-Taco Plate"
+                : size.name();
+
+        details.append(String.format("Taco - %s ($%.2f)%n", sizeLabel, getPrice()));
+        details.append("  Shell: ").append(shell.name().replace('_', ' ')).append('\n');
+
+        details.append("  Toppings:").append(toppings.isEmpty() ? " None\n" : "\n");
+        for (Topping topping : toppings) {
+            details.append("    - ").append(topping).append('\n');
+        }
+
+        details.append("  Sauces:").append(sauces.isEmpty() ? " None\n" : "\n");
+        for (Sauce sauce : sauces) {
+            details.append("    - ").append(sauce.name().replace('_', ' ')).append('\n');
+        }
+
+        details.append("  Sides:").append(sides.isEmpty() ? " None\n" : "\n");
+        for (Side side : sides) {
+            details.append("    - ").append(side).append('\n');
+        }
+
+        details.append("  Covered with salsa and queso: ").append(covered ? "Yes" : "No");
+        return details.toString();
     }
 
 

@@ -4,6 +4,7 @@ import com.pluralsight.Enums.Taco.TacoSize;
 import com.pluralsight.Models.Products.Product;
 import com.pluralsight.Persistence.Receipt;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -39,16 +40,17 @@ private List<Product> Items;
     }
 
     public String getDetails() {
-        String details = "";
+        StringBuilder details = new StringBuilder();
+
         for (Product item : Items) {
-            details += item.toString() + "\n";
+            details.append(item.getDetails()).append("\n\n");
         }
-        return details;
+
+        return details.toString();
     }
 
-    public Receipt getReceipt(){
-        Receipt receipt = new Receipt();
-        return receipt;
+    public Receipt getReceipt() {
+        return new Receipt(LocalDateTime.now(), getDetails(), getPrice());
     }
 
     public void addItem(Product item) {
