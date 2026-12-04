@@ -334,16 +334,11 @@ public class UserInterface  {
 
         Receipt receipt = order.getReceipt();
         ReceiptManager receiptManager = new ReceiptManager("receipts");
-        try {
-            String filePath = receiptManager.saveReceipt(receipt);
-            System.out.println();
-            System.out.print(receipt.format());
-            System.out.println("Receipt saved to " + filePath);
-            return true;
-        } catch (IOException exception) {
-            Color.printError("Could not save the receipt: " + exception.getMessage());
-            return false;
-        }
+        String filePath = receiptManager.saveReceipt(receipt);
+        System.out.println();
+        System.out.print(receipt.format());
+        System.out.println("Receipt saved to " + filePath);
+        return true;
     }
     //Shows the actual order on the screen
     private static void actualOrderScreen(Order order) {

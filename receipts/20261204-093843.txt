@@ -1,0 +1,23 @@
+----------------------------------------
+TACOHOLIC RECEIPT
+Date: 2026-12-04 09:38:43
+----------------------------------------
+Taco - SINGLE ($6.05)
+  Shell: CORN
+  Toppings:
+    - AL PASTOR (extra)
+    - CHEDDAR (extra)
+    - CILANTRO (extra)
+    - ONIONS (extra)
+  Sauces:
+    - SALSA VERDE
+    - EXTRA HOT
+  Sides:
+    - LIME WEDGES
+    - CREMA
+  Covered with salsa and queso: Yes
+
+Drink: MEDIUM Coke ($2.50)
+----------------------------------------
+Total: $8.55
+----------------------------------------

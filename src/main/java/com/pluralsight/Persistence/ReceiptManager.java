@@ -1,10 +1,7 @@
 package com.pluralsight.Persistence;
 
-import java.io.File;
+import java.io.*;
 import java.time.format.DateTimeFormatter;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
 public class ReceiptManager {
@@ -32,29 +29,49 @@ public class ReceiptManager {
         return text.toString();
     }
 
-    public String saveReceipt(Receipt receipt) throws IOException {
+    public String saveReceipt(Receipt receipt) {
         File folder = new File(receiptFolder);
         folder.mkdirs(); // Making Directory
 
         if (!folder.isDirectory()) {
-            throw new IOException("Could not create the receipts folder.");
+            try {
+                throw new IOException("Could not create the receipts folder.");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
         }
 
         String fileName = receipt.getPlacedAt().format(dateFormat) + ".txt";
         File file = new File(folder, fileName);
         String contents = receipt.format();
 
-        if (!file.createNewFile()) {
-            throw new IOException("Receipt already exists: " + fileName);
+        try {
+            if (!file.createNewFile()) {
+                try {
+                    throw new IOException("Receipt already exists: " + fileName);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
 
-        try (FileWriter writer = new FileWriter(file, StandardCharsets.UTF_8)) {
+        try {
+            FileWriter writer = new FileWriter(file, StandardCharsets.UTF_8);
             writer.write(contents);
+            writer.close();
         } catch (IOException exception) {
             if (!file.delete()) {
                 exception.addSuppressed(new IOException("Could not remove the incomplete receipt: " + file));
             }
-            throw exception;
+
+            try {
+                throw exception;
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+
         }
 
         return file.getPath();

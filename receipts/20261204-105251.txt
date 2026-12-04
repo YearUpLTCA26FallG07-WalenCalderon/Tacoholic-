@@ -1,0 +1,28 @@
+----------------------------------------
+TACOHOLIC RECEIPT
+Date: 2026-12-04 10:52:51
+----------------------------------------
+Taco - 3-Taco Plate ($10.10)
+  Shell: HARD SHELL
+  Toppings:
+    - POLLO (extra)
+    - QUESO FRESCO (extra)
+    - CILANTRO (extra)
+    - TOMATOES (extra)
+  Sauces:
+    - SALSA VERDE
+  Sides: None
+  Covered with salsa and queso: Yes
+
+Taco - 3-Taco Plate ($10.10)
+  Shell: HARD SHELL
+  Toppings:
+    - POLLO (extra)
+    - CHEDDAR (extra)
+  Sauces: None
+  Sides:
+    - LIME WEDGES
+  Covered with salsa and queso: Yes
+----------------------------------------
+Total: $20.20
+----------------------------------------

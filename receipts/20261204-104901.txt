@@ -1,0 +1,21 @@
+----------------------------------------
+TACOHOLIC RECEIPT
+Date: 2026-12-04 10:49:01
+----------------------------------------
+Taco - SINGLE ($6.05)
+  Shell: CORN
+  Toppings:
+    - CARNE ASADA (extra)
+    - QUESO FRESCO (extra)
+    - CILANTRO (extra)
+  Sauces:
+    - SALSA ROJA
+    - CHIPOTLE
+  Sides:
+    - LIME WEDGES
+  Covered with salsa and queso: Yes
+
+Chips & salsa with SALSA VERDE ($1.50)
+----------------------------------------
+Total: $7.55
+----------------------------------------
