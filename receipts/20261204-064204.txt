@@ -1,0 +1,20 @@
+----------------------------------------
+TACOHOLIC RECEIPT
+Date: 2026-12-04 06:42:04
+----------------------------------------
+Taco - SINGLE ($6.05)
+  Shell: FLOUR
+  Toppings:
+    - CARNE ASADA (extra)
+    - COTIJA (extra)
+    - LETTUCE (extra)
+    - TOMATOES (extra)
+  Sauces:
+    - SALSA VERDE
+    - CHIPOTLE
+  Sides:
+    - LIME WEDGES
+  Covered with salsa and queso: No
+----------------------------------------
+Total: $6.05
+----------------------------------------

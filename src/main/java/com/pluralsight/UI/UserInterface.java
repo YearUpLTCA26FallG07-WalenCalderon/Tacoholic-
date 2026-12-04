@@ -95,6 +95,7 @@ public class UserInterface  {
         Sauce sauce = sauces[choice - 1];
         ChipsAndSalsa chipsAndSalsa = new ChipsAndSalsa(sauce);
         order.addItem(chipsAndSalsa);
+        Color.printSuccess("Chips and salsa added Successfully.");
         System.out.println("Chips & salsa selection: " + menuLabel(sauce));
     }
 
@@ -116,6 +117,7 @@ public class UserInterface  {
         DrinkSize size = sizes[choice - 1];
         Drink drink = new Drink(size, flavor.trim());
         order.addItem(drink);
+        Color.printSuccess("Drink added successfully.");
         System.out.printf("Drink selection: %s, %s%n", menuLabel(size), flavor.trim());
     }
 
@@ -157,6 +159,7 @@ public class UserInterface  {
         // Add the taco only after the customer has passed the cancellation prompts.
         Taco taco = new Taco(size, shell, toppings, sauces, sides, covered == 'Y');
         order.addItem(taco);
+        Color.printSuccess("Taco added successfully.");
         System.out.printf("\n Taco added ($%.2f)%n%s%n \n", taco.getPrice(), taco.getDetails());
     }
 
@@ -338,7 +341,7 @@ public class UserInterface  {
             System.out.println("Receipt saved to " + filePath);
             return true;
         } catch (IOException exception) {
-            System.out.println("Could not save the receipt: " + exception.getMessage());
+            Color.printError("Could not save the receipt: " + exception.getMessage());
             return false;
         }
     }

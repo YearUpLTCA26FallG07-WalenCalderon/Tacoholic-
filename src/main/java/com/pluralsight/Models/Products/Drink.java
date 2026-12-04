@@ -19,7 +19,8 @@ public class Drink extends Product {
 
     @Override
     public String getDetails(){
-        return "Drink: " + drinkSize + " " + drinkFlavor;
+
+        return String.format("Drink: %s %s ($%.2f)", drinkSize, drinkFlavor, getPrice());
     }
 
     @Override

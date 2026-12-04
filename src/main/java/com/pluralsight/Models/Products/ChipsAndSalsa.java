@@ -19,7 +19,7 @@ public class ChipsAndSalsa extends Product{
     @Override
     public String getDetails() {
         //return "Your Chips and Salsa is" + sauce +" and the price is $" + this.price;
-        return String.format("Chips & salsa with %s (%.2f)",  sauce.name().replace('_', ' '), getPrice()); //fixing isSALSA_VERDE on console app by formatting
+        return String.format("Chips & salsa with %s ($%.2f)",  sauce.name().replace('_', ' '), getPrice());
     }
 
 
