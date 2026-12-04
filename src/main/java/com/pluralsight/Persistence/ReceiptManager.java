@@ -5,6 +5,7 @@ import java.time.format.DateTimeFormatter;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
 public class ReceiptManager {
     private String receiptFolder;
@@ -19,7 +20,7 @@ public class ReceiptManager {
     public String readReceipt(String filePath) throws IOException {
         StringBuilder text = new StringBuilder();
 
-        try (FileReader reader = new FileReader(filePath)) {
+        try (FileReader reader = new FileReader(filePath, StandardCharsets.UTF_8)) {
             int character = reader.read();
 
             while (character != -1) {
@@ -41,16 +42,19 @@ public class ReceiptManager {
 
         String fileName = receipt.getPlacedAt().format(dateFormat) + ".txt";
         File file = new File(folder, fileName);
+        String contents = receipt.format();
 
         if (!file.createNewFile()) {
             throw new IOException("Receipt already exists: " + fileName);
         }
 
-        try {
-            FileWriter writer = new FileWriter(file);
-            writer.write(receipt.format());
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        try (FileWriter writer = new FileWriter(file, StandardCharsets.UTF_8)) {
+            writer.write(contents);
+        } catch (IOException exception) {
+            if (!file.delete()) {
+                exception.addSuppressed(new IOException("Could not remove the incomplete receipt: " + file));
+            }
+            throw exception;
         }
 
         return file.getPath();

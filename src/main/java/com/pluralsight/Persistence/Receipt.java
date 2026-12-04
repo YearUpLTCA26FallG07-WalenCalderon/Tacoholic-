@@ -21,9 +21,17 @@ public class Receipt {
 
     public String format() {
         String date = placedAt.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+        String line = "----------------------------------------";
 
-        return String.format(Locale.US,
-                "Tacoholic Receipt%nDate: %s%n%n%s%n%nTotal: $%.2f%n",
-                date, details.stripTrailing(), total);
+        return String.format(Locale.US, """
+            %s
+            TACOHOLIC RECEIPT
+            Date: %s
+            %s
+            %s
+            %s
+            Total: $%.2f
+            %s
+            """, line, date, line, details.stripTrailing(), line, total, line);
     }
 }

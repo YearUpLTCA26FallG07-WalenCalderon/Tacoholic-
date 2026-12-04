@@ -1,0 +1,22 @@
+----------------------------------------
+TACOHOLIC RECEIPT
+Date: 2026-12-04 02:43:46
+----------------------------------------
+Taco - SINGLE ($6.05)
+  Shell: FLOUR
+  Toppings:
+    - CARNE ASADA (extra)
+    - QUESO FRESCO (extra)
+    - LETTUCE (extra)
+    - ONIONS (extra)
+  Sauces:
+    - SALSA VERDE
+  Sides:
+    - LIME WEDGES
+    - CREMA
+  Covered with salsa and queso: Yes
+
+Drink: MEDIUM Coca-Cola
+----------------------------------------
+Total: $8.55
+----------------------------------------
