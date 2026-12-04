@@ -36,3 +36,5 @@ Confirmed orders are saved as plain-text receipts in `receipts/`, relative to th
 **Signature Tacos** would give customers a choice of preset recipes, such as Street Tacos or the Super Burrito, that they could customize before adding to the order.
 
 **Manager view** would give the hablity to a manager to see hours worked and who was getting overtime hours, login in into a view that only managers can see and also looking at the day's sales
+
+**Making UserInterface nonstatic** As a result of a code review,I ended up having a great suggestion form my instructor saying that would be nice to have a non static UserInterface that way we could prepare the program for scalability making available the possibility of having two screens and helping me to learn a little about multithreaded programming.
